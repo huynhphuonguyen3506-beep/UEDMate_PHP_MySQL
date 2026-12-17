@@ -1,0 +1,2 @@
+# Apache 2.4 của XAMPP: không cho truy cập trực tiếp mã cấu hình.
+Require all denied

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="mapTitle mapDesc">
+  <title id="mapTitle">Sơ đồ khuôn viên UEDMate minh họa</title>
+  <desc id="mapDesc">Sơ đồ giả lập gồm khu A, B, C, khu hành chính, thư viện và ký túc xá. Không phải bản đồ chính thức hoặc chỉ đường thực tế.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d8e9e8" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="800" rx="24" fill="#eff8f4"/>
+  <rect width="1200" height="800" rx="24" fill="url(#grid)"/>
+  <path d="M0 385H1200M445 100V710M765 100V710" fill="none" stroke="#d5e2e8" stroke-width="92"/>
+  <path d="M0 385H1200M445 100V710M765 100V710" fill="none" stroke="#fff" stroke-width="71"/>
+  <path d="M0 385H1200M445 100V710M765 100V710" fill="none" stroke="#d4dfe6" stroke-width="2" stroke-dasharray="12 13"/>
+  <g fill="#c8ead8" stroke="#b7dfca" stroke-width="3">
+    <rect x="52" y="123" width="350" height="244" rx="35"/><rect x="492" y="123" width="226" height="244" rx="35"/>
+    <rect x="811" y="123" width="337" height="244" rx="35"/><rect x="52" y="438" width="350" height="212" rx="35"/>
+    <rect x="492" y="438" width="226" height="212" rx="35"/><rect x="811" y="438" width="337" height="212" rx="35"/>
+  </g>
+  <g fill="#173d60" opacity=".09">
+    <rect x="133" y="173" width="238" height="136" rx="18"/><rect x="514" y="175" width="180" height="131" rx="18"/>
+    <rect x="842" y="176" width="202" height="130" rx="18"/><rect x="134" y="468" width="258" height="125" rx="18"/>
+    <rect x="506" y="471" width="197" height="125" rx="18"/><rect x="853" y="484" width="186" height="125" rx="18"/>
+  </g>
+  <g stroke="#d3e1eb" stroke-width="2">
+    <rect x="130" y="167" width="238" height="136" rx="18" fill="#fff"/>
+    <rect x="511" y="169" width="180" height="131" rx="18" fill="#fff"/>
+    <rect x="839" y="170" width="202" height="130" rx="18" fill="#fff"/>
+    <rect x="131" y="462" width="258" height="125" rx="18" fill="#fff"/>
+    <rect x="503" y="465" width="197" height="125" rx="18" fill="#fff"/>
+    <rect x="850" y="478" width="186" height="125" rx="18" fill="#fff"/>
+  </g>
+  <g fill="#0f4c81">
+    <rect x="130" y="167" width="238" height="12" rx="6"/><rect x="511" y="169" width="180" height="12" rx="6"/>
+    <rect x="839" y="170" width="202" height="12" rx="6"/><rect x="131" y="462" width="258" height="12" rx="6"/>
+    <rect x="503" y="465" width="197" height="12" rx="6"/><rect x="850" y="478" width="186" height="12" rx="6"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#164269">
+    <g font-size="25" font-weight="700"><text x="249" y="225">KHU A</text><text x="601" y="225">KHU B</text><text x="940" y="225">KHU C</text></g>
+    <g font-size="17" fill="#58738a"><text x="249" y="255">Khu học tập</text><text x="601" y="255">Khu học tập</text><text x="940" y="255">Khu học tập</text></g>
+    <g font-size="21" font-weight="700"><text x="260" y="507">HÀNH CHÍNH</text><text x="600" y="511">THƯ VIỆN</text><text x="943" y="525">KÝ TÚC XÁ</text></g>
+    <g font-size="16" fill="#58738a"><text x="260" y="538">Phòng ban</text><text x="600" y="542">Học liệu</text><text x="943" y="556">Khu nội trú</text></g>
+  </g>
+  <g fill="#8bcba4"><circle cx="92" cy="185" r="16"/><circle cx="92" cy="272" r="17"/><circle cx="398" cy="172" r="15"/><circle cx="1096" cy="170" r="17"/><circle cx="1105" cy="277" r="18"/><circle cx="91" cy="553" r="17"/><circle cx="1092" cy="550" r="18"/><circle cx="790" cy="688" r="15"/></g>
+  <path d="M520 740V690H680V740" fill="#fff" stroke="#0f4c81" stroke-width="6"/>
+  <rect x="550" y="714" width="100" height="26" rx="5" fill="#0f4c81"/>
+  <text x="600" y="732" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">CỔNG MẪU</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="36" y="24" width="365" height="55" rx="14" fill="#0f4c81"/>
+    <text x="56" y="48" font-size="17" font-weight="700" fill="#fff">UEDMATE · SƠ ĐỒ MINH HỌA</text>
+    <text x="56" y="67" font-size="12" fill="#d6eaf9">Không phản ánh vị trí thực tế của các tòa nhà</text>
+    <circle cx="1138" cy="54" r="26" fill="#fff" stroke="#d8e5ee" stroke-width="2"/>
+    <text x="1138" y="61" text-anchor="middle" font-size="19" font-weight="700" fill="#0f4c81">N</text>
+  </g>
+</svg>

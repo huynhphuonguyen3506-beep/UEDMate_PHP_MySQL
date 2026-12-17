@@ -1,0 +1,22 @@
+/* Mỗi môn chiếm một hàng; màn hình nhỏ có thể cuộn ngang bảng. */
+.gpa-table { min-width: 1250px; }
+.gpa-table th { white-space: nowrap; }
+.table-wrap .gpa-table td { vertical-align: middle; }
+.table-wrap .gpa-table .course-name { min-width: 175px; }
+.table-wrap .gpa-table td.gpa-credits-cell input { min-width: 75px; }
+.table-wrap .gpa-table td.gpa-component-cell input { min-width: 90px; }
+.gpa-result-cell { min-width: 105px; }
+.gpa-result-cell output {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  padding: .55rem .65rem;
+  border: 1px solid #d1e4f1;
+  border-radius: 10px;
+  background: #f2f8fd;
+  color: #06477a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gpa-result-status { display: block; margin-top: .3rem; color: #526d81; font-size: .75rem; line-height: 1.35; }
+.gpa-result-status:empty { display: none; }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <meta name="description" content="UEDMate hỗ trợ tân sinh viên tra cứu thông tin và theo dõi thủ tục.">
+  <title>Phòng ban | UEDMate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phase3.css">
+  
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main"><div class="page-band"><div class="container page-heading"><div class="breadcrumb"><a href="index.html">Trang chủ</a> / Tra cứu phòng ban</div><h1>Tra cứu phòng ban</h1><p>Tìm đầu mối hỗ trợ, chức năng, hình ảnh và vị trí tham khảo.</p></div></div><div class="container page-content"><div class="notice-box mb-2">Vị trí trên bản đồ là minh họa. Giờ làm việc và thông tin liên hệ cần đối chiếu với nguồn của Trường.</div><p><a class="btn btn-outline btn-sm" href="tra-cuu-phong.html">Tra cứu phòng theo sơ đồ</a> &nbsp; <a class="text-link" href="anh-khao-sat.html">Xem ảnh khảo sát theo tòa và phòng</a></p><div id="department-error" hidden></div><div class="filter-row"><div class="form-group"><label for="dept-search">Tìm theo tên hoặc nhiệm vụ</label><input id="dept-search" type="search" placeholder="Ví dụ: đào tạo, hỗ trợ sinh viên…"></div><div class="form-group"><label for="location-filter">Khu vực</label><select id="location-filter"><option value="">Tất cả khu vực</option></select></div></div><p class="muted" id="department-count" aria-live="polite"></p><div id="department-list" class="grid grid-3"></div></div><dialog id="department-dialog" class="dialog" aria-labelledby="department-dialog-title"><div class="dialog-header"><h2 id="department-dialog-title">Thông tin phòng ban</h2><button type="button" class="icon-button" data-close-dialog aria-label="Đóng">✕</button></div><div class="dialog-body" id="department-detail"></div><div class="dialog-footer"><button type="button" class="btn btn-outline" data-close-dialog>Đóng</button></div></dialog></main>
+<div id="site-footer"></div>
+<script defer src="js/data-client.js"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/shell.js"></script>
+<script defer src="js/phong-ban.js"></script>
+</body>
+</html>

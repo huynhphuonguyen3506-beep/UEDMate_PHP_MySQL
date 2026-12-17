@@ -1,0 +1,14 @@
+/* Các nhóm bước của lộ trình nhập học muộn. */
+.late-intro,.late-progress { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.late-intro h2,.late-progress h2 { font-size:1.2rem; margin:.15rem 0 .5rem; }
+.late-group { display:grid; gap:1rem; }
+.late-group h2 { margin:.15rem 0 .2rem; }
+.late-group > p { margin:0 0 .15rem; }
+.late-address { font-weight:650; color:#315d78; margin:.5rem 0; }
+.late-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-top:.9rem; }
+.late-residence,.late-faculty { display:grid; gap:.4rem; margin-top:.85rem; max-width:36rem; }
+.late-residence select,.late-faculty select { min-height:44px; width:100%; padding:.55rem .7rem; border:1px solid #bfcfdd; border-radius:10px; background:#fff; color:#173b5b; font:inherit; }
+.late-inline-note { margin:.7rem 0 0; color:#516c80; }
+.late-step-number { background:#e6f3fb; color:#0b5687; min-width:2.6rem; height:2.6rem; display:grid; place-items:center; border-radius:50%; font-weight:800; }
+.late-unavailable { display:inline-flex; color:#5f7585; font-size:.92rem; padding:.4rem 0; }
+@media(max-width:600px){ .late-intro .btn{width:100%;} }

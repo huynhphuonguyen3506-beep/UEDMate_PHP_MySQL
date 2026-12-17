@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <meta name="description" content="UEDMate hỗ trợ tân sinh viên tra cứu thông tin và theo dõi thủ tục.">
+  <title>Quản trị | UEDMate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phase3.css">
+  <link rel="stylesheet" href="css/so-do-truong.css">
+  <link rel="stylesheet" href="css/chi-duong.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main"><div class="page-band"><div class="container page-heading"><div class="breadcrumb"><a href="index.html">Trang chủ</a> / Quản trị nội dung</div><h1>Quản trị nội dung</h1><p>Cập nhật thông tin và hình ảnh hiển thị trên UEDMate.</p></div></div><div class="container page-content"><div id="admin-error" hidden></div>
+<div id="astar-admin-panel" hidden>
+  <details class="route-review" id="astar-admin-review">
+    <summary>Kiểm tra và công bố đường đi</summary>
+    <p>Chỉ quản trị viên được lưu kết quả kiểm tra và công bố. Hãy khảo sát từng đoạn, vị trí lối vào, điểm rẽ và trọng số trên sơ đồ. Nếu đoạn không đúng, chọn “Không đi được”; sơ đồ dự kiến cần được chỉnh lại trong dữ liệu nếu vị trí chưa đúng.</p>
+    <p>Cần kiểm tra đủ tất cả đoạn trước khi công bố. Chỉ đoạn “Đi được” mới được dùng để tính đường; đoạn “Không đi được” bị loại. Sau khi công bố, thay đổi trong bảng chỉ có hiệu lực khi công bố lại.</p>
+    <p>Những đánh dấu cũ lưu riêng trên trình duyệt không tự chuyển thành kết quả duyệt chung; cần kiểm tra và lưu lại.</p>
+    <div id="astar-admin-message" hidden></div>
+    <p id="astar-admin-publication" class="text-small">Đang tải trạng thái công bố…</p>
+    <p id="astar-admin-count" class="text-small">Đang tải danh sách đoạn đường…</p>
+    <div class="route-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="astar-admin-show-all">Xem tất cả đoạn</button>
+      <button class="btn btn-primary btn-sm" type="button" id="astar-admin-publish" disabled>Công bố tuyến đã kiểm tra</button>
+      <button class="btn btn-outline btn-sm" type="button" id="astar-admin-unpublish" disabled>Tạm ngừng chỉ đường</button>
+    </div>
+    <figure class="campus-figure mt-2" style="max-width:850px">
+      <div class="campus-map-window route-map" id="astar-admin-map">
+        <img class="campus-base" src="assets/ban-do/so-do-tong-the-moi.png" alt="Sơ đồ để quản trị viên đối chiếu tuyến" width="1487" height="1058">
+        <svg id="astar-admin-svg" viewBox="0 0 1163 827" preserveAspectRatio="none" aria-label="Đoạn đang kiểm tra trên sơ đồ" role="img"></svg>
+      </div>
+      <figcaption id="astar-admin-map-caption">Chọn “Xem” ở một đoạn để tô sáng trên sơ đồ. Đây là sơ đồ tương đối, không phải GPS.</figcaption>
+    </figure>
+    <div class="route-table-wrap"><table class="route-table"><thead><tr><th scope="col">Mã</th><th scope="col">Đoạn cần khảo sát</th><th scope="col">Kết quả kiểm tra</th><th scope="col">Trên sơ đồ</th></tr></thead><tbody id="astar-admin-edges"></tbody></table></div>
+  </details>
+</div>
+<div id="admin-app" hidden><div class="notice-box mb-2">Thông tin, tọa độ và ảnh sau khi cập nhật có thể được mọi người xem. Hãy xác minh nội dung trước khi lưu.</div><div class="tabs admin-tabs" id="admin-tabs" role="tablist" aria-label="Nhóm dữ liệu quản trị"></div><section class="card"><div class="admin-toolbar"><div><h2 id="admin-title">Quản trị dữ liệu</h2><p class="muted text-small mb-0" id="admin-count"></p></div><button type="button" id="admin-add" class="btn btn-accent btn-sm">+ Thêm mới</button></div><div class="table-wrap"><table class="admin-table"><thead id="admin-head"></thead><tbody id="admin-body"></tbody></table></div></section></div></div><dialog id="admin-dialog" class="dialog" aria-labelledby="admin-dialog-title"><form id="admin-form"><div class="dialog-header"><h2 id="admin-dialog-title">Thông tin</h2><button type="button" id="admin-close" class="icon-button" aria-label="Đóng">✕</button></div><div class="dialog-body"><div id="admin-form-error" hidden></div><div id="admin-form-fields"></div><div id="admin-map-area" class="mt-2" hidden><label>Chọn tọa độ trên sơ đồ minh họa</label><p class="form-hint mb-1">Nhấp vào vị trí để cập nhật X, Y.</p><div id="admin-map" class="map-canvas map-mini"></div></div></div><div class="dialog-footer"><button type="button" id="admin-cancel" class="btn btn-outline">Hủy</button><button type="submit" class="btn btn-primary" id="admin-save">Lưu thay đổi</button></div></form></dialog></main>
+<div id="site-footer"></div>
+<script defer src="js/data-client.js"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/shell.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="js/admin.js"></script>
+<script defer src="js/admin-astar.js"></script>
+</body>
+</html>

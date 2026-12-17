@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <meta name="description" content="Sơ đồ khuôn viên UEDMate, đối chiếu tên tòa nhà và ảnh các cổng.">
+  <title>Sơ đồ khuôn viên | UEDMate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phase3.css">
+  <link rel="stylesheet" href="css/so-do-truong.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="page-band"><div class="container page-heading">
+    <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Sơ đồ khuôn viên</div>
+    <h1>Sơ đồ khuôn viên UED</h1>
+    <p>Xem tên tòa nhà, hình ảnh các cổng và tra cứu các phòng đã khảo sát.</p>
+  </div></div>
+
+  <div class="container page-content campus-page">
+    <div class="campus-intro">
+      <div><span class="campus-kicker">SƠ ĐỒ KHUÔN VIÊN</span>
+        <h2>Tìm các địa điểm quen thuộc</h2>
+        <p>Xem sơ đồ khuôn viên, mã tòa, tên tòa và thông tin các cổng.</p>
+      </div>
+      <div class="campus-actions"><a class="btn btn-primary btn-sm" href="chi-duong.html">Xem chỉ đường A*</a><a class="btn btn-outline btn-sm" href="tra-cuu-phong.html">Tra cứu phòng</a>
+        <a class="btn btn-outline btn-sm" href="anh-khao-sat.html">Xem ảnh khảo sát</a></div>
+    </div>
+
+    <section class="campus-map-section" aria-labelledby="campus-figure-title">
+      <div class="campus-section-heading"><div><p class="campus-eyebrow">KHUÔN VIÊN UED</p><h2 id="campus-figure-title">Chọn một tòa để tìm hiểu</h2></div>
+        <a class="text-link" href="assets/ban-do/so-do-tong-the-moi.png" target="_blank" rel="noopener">Mở ảnh sơ đồ đầy đủ ↗</a>
+      </div>
+      <p class="campus-hint">Chọn mã tòa hoặc G1–G3 (các cổng) trên hình. Dấu chỉ vị trí tương đối theo sơ đồ, không phải định vị GPS.</p>
+      <div class="campus-map-grid">
+        <figure class="campus-figure">
+          <div class="campus-map-window" id="campus-map-new">
+            <img class="campus-base" src="assets/ban-do/so-do-tong-the-moi.png" alt="Sơ đồ khuôn viên UED theo tên tòa mới" width="1487" height="1058">
+            <div class="campus-pins" id="campus-pins" aria-label="Các tòa trên sơ đồ"></div>
+          </div>
+          <figcaption>Sơ đồ theo ảnh được cung cấp; vị trí đánh dấu mang tính tương đối.</figcaption>
+        </figure>
+        <aside class="campus-detail" id="campus-place-detail" aria-live="polite">
+          <span class="campus-detail-code">UED</span><h3>Khám phá khuôn viên</h3>
+          <p>Chọn mã tòa, mã cổng G1–G3 hoặc chọn tên tòa bên dưới để xem thông tin.</p>
+        </aside>
+      </div>
+      <div class="campus-note"><strong>Tòa Sắc Màu:</strong> mã D trên sơ đồ khuôn viên và C4 trên sơ đồ từng tầng cùng chỉ một tòa, theo xác nhận khi khảo sát.</div>
+    </section>
+
+    <section class="campus-directory" aria-labelledby="campus-directory-title">
+      <div class="campus-section-heading"><div><p class="campus-eyebrow">TÊN TÒA NHÀ</p><h2 id="campus-directory-title">Danh sách theo tên mới</h2></div></div>
+      <div class="form-group"><label for="campus-search">Tìm tên hoặc mã tòa</label><input id="campus-search" type="search" placeholder="Ví dụ: Ước Mơ, A2, Khuê Văn…" autocomplete="off"></div>
+      <p class="campus-count" id="campus-count" aria-live="polite"></p>
+      <div class="campus-list" id="campus-list"></div>
+      <p id="campus-empty" class="campus-empty" hidden>Không tìm thấy tòa phù hợp. Thử tìm bằng mã tòa hoặc tên khác.</p>
+      <noscript><p>Bật JavaScript để chọn tòa. Ảnh sơ đồ đầy đủ và chú giải vẫn có thể mở bằng liên kết phía trên.</p></noscript>
+      <div class="campus-note">Sơ đồ này chưa thể hiện B7 và B8, nên hai tòa vẫn có trong danh sách nhưng chưa được đặt ghim. N1, N2, N3 lần lượt là Thanh Xuân, Kết Nối và Nghĩa Tình theo xác nhận.</div>
+    </section>
+
+    <section class="gate-section" aria-labelledby="gate-title">
+      <div class="campus-section-heading"><div><p class="campus-eyebrow">NHẬN DIỆN LỐI VÀO</p><h2 id="gate-title">Ba cổng trường</h2><p>Ảnh được ghi theo tên đã cung cấp.</p></div></div>
+      <div class="gate-grid">
+        <figure class="gate-card"><a href="assets/ban-do/cong-chinh.png" target="_blank" rel="noopener"><img src="assets/ban-do/cong-chinh.png" alt="Cổng chính Trường Đại học Sư phạm Đà Nẵng" loading="lazy"></a><figcaption><strong>G1 · Cổng chính</strong><span>Ảnh nhận diện cổng chính.</span></figcaption></figure>
+        <figure class="gate-card"><a href="assets/ban-do/cong-sinh-vien.png" target="_blank" rel="noopener"><img src="assets/ban-do/cong-sinh-vien.png" alt="Cổng sinh viên gần Highlands Coffee" loading="lazy"></a><figcaption><strong>G2 · Cổng sinh viên</strong><span>Sơ đồ trước ghi là cổng giảng đường.</span></figcaption></figure>
+        <figure class="gate-card"><a href="assets/ban-do/cong-ky-tuc-xa.png" target="_blank" rel="noopener"><img src="assets/ban-do/cong-ky-tuc-xa.png" alt="Cổng ký túc xá" loading="lazy"></a><figcaption><strong>G3 · Cổng ký túc xá</strong><span>Ảnh nhận diện cổng ký túc xá.</span></figcaption></figure>
+      </div>
+      <p class="campus-hint">Cổng sinh viên và cổng giảng đường là cùng một cổng, theo xác nhận khi khảo sát. Vị trí cổng trên hình được đối chiếu từ sơ đồ trước và chỉ mang tính tương đối.</p>
+    </section>
+
+    <details class="campus-source campus-legacy" id="legacy-lookup"><summary>Tra cứu thông tin địa điểm</summary>
+      <p>Chọn địa điểm để xem ảnh, tầng và thông tin phòng ban. Chọn tòa trên sơ đồ phía trên để xem vị trí tương đối.</p>
+      <div class="form-group mb-2"><label for="map-location-picker">Chọn địa điểm</label><select id="map-location-picker" disabled><option value="">Chọn địa điểm</option></select></div>
+      <div id="map-error" hidden></div>
+      <div class="map-layout">
+        <div>
+          <a href="#campus-map-new" aria-label="Đến sơ đồ mới để chọn tòa">
+            <img src="assets/ban-do/so-do-tong-the-moi.png" alt="Sơ đồ khuôn viên UED mới" style="display:block;width:100%;height:auto;border-radius:12px;" loading="lazy">
+          </a>
+          <p class="map-attribution">Bấm vào hình để chọn tòa trên sơ đồ phía trên. Vị trí các điểm chỉ mang tính tương đối.</p>
+        </div>
+        <aside class="card map-sidebar" id="map-details"><h2>Thông tin địa điểm</h2><p class="muted">Chọn một địa điểm để xem thông tin.</p></aside>
+      </div>
+    </details>
+    <p class="campus-end-note">Chỉ đường chỉ sử dụng các đoạn được quản trị viên kiểm tra và công bố. Vị trí trên sơ đồ mang tính tương đối.</p>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script defer src="js/data-client.js"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/shell.js"></script>
+<script defer src="js/astar-du-lieu.js"></script>
+<script defer src="js/astar-phong.js"></script>
+<script defer src="js/so-do-truong.js?v=20261203-nhaphocmuon"></script>
+<script defer src="js/ban-do.js"></script>
+</body>
+</html>

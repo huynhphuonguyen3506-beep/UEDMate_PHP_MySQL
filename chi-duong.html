@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Chỉ đường đến tòa | UEDMate</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/phase3.css">
+  <link rel="stylesheet" href="css/so-do-truong.css"><link rel="stylesheet" href="css/chi-duong.css">
+</head><body>
+<div id="site-header"></div><main id="main">
+<div class="page-band"><div class="container page-heading">
+  <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="ban-do.html">Sơ đồ khuôn viên</a> / Chỉ đường</div>
+  <h1>Chỉ đường đến tòa</h1>
+  <p>Chọn nơi xuất phát, tòa và phòng cần tìm. Thông tin phòng được hiển thị sau khi chọn.</p>
+</div></div>
+<div class="container page-content campus-page route-page">
+  <div class="route-warning" id="route-availability" role="status">Đang kiểm tra tuyến chỉ đường…</div>
+  <div class="route-layout">
+  <section class="route-card" aria-labelledby="route-form-title"><h2 id="route-form-title">Chọn điểm đi và điểm đến</h2>
+    <div class="form-group"><label for="route-start">Điểm xuất phát</label><select id="route-start"><option value="">Chọn cổng hoặc tòa đang đứng</option></select></div>
+    <div class="form-group"><label for="route-building">Tòa cần đến</label><select id="route-building"><option value="">Chọn tòa cần đến</option></select></div>
+    <div class="form-group"><label for="route-room">Phòng cần tìm <span class="muted">(không bắt buộc)</span></label><select id="route-room" disabled><option value="">Chọn tòa trước</option></select></div>
+    <div id="route-room-info" class="route-room-info" aria-live="polite">Chọn phòng để xem tầng và vị trí trong tòa.</div>
+    <div class="route-actions"><button class="btn btn-primary" type="button" id="route-preview" disabled>Xem chỉ đường</button><button class="btn btn-outline" type="button" id="route-clear">Xóa tuyến</button></div>
+    <p class="route-hint">A* chỉ tính đến tòa; không vẽ đường trong nhà. Sơ đồ chưa thể hiện B7, B8 nên chưa chọn được tuyến đến hai tòa này.</p>
+  </section>
+  <section class="route-card" aria-labelledby="route-map-title"><div class="route-map-title"><h2 id="route-map-title">Sơ đồ minh họa</h2><span>KHÔNG PHẢI GPS</span></div>
+    <figure class="campus-figure"><div class="campus-map-window route-map" id="route-map">
+      <img class="campus-base" src="assets/ban-do/so-do-tong-the-moi.png" alt="Sơ đồ khuôn viên UED; vị trí các tòa là tương đối" width="1487" height="1058">
+      <svg id="route-svg" viewBox="0 0 1163 827" preserveAspectRatio="none" aria-label="Tuyến trên sơ đồ" role="img"></svg>
+    </div><figcaption>Tuyến được vẽ bằng đường nét đứt màu xanh. Vị trí trên hình mang tính tương đối.</figcaption></figure>
+    <div class="route-result" id="route-result" role="status" aria-live="polite">Đang kiểm tra tuyến chỉ đường…</div>
+  </section></div>
+
+  <noscript>Cần bật JavaScript để chọn điểm và hiển thị tuyến đường.</noscript>
+</div></main><div id="site-footer"></div>
+<script defer src="js/data-client.js"></script><script defer src="js/auth.js"></script><script defer src="js/shell.js"></script>
+<script defer src="js/astar-du-lieu.js"></script><script defer src="js/astar-phong.js"></script><script defer src="js/astar.js"></script><script defer src="js/chi-duong.js"></script>
+</body></html>

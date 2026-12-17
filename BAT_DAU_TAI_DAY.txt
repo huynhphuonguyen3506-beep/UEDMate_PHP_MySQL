@@ -1,0 +1,52 @@
+CẬP NHẬT: LỘ TRÌNH NHẬP HỌC MUỘN
+Bản này đã thêm trang lo-trinh-muon.html, chọn khoa theo tòa, liên kết mở bản đồ từng phòng và theo dõi tiến độ. Vị trí bộ phận hỗ trợ KTX đang để trống chờ bổ sung. Với CSDL đang có, file Cap_nhat_CSDL_hien_co.sql đã bao gồm các bước nhập học muộn; nếu chỉ cần cài riêng chức năng mới, nhập database/Cap_nhat_nhap_hoc_muon.sql.
+
+UEDMATE – BẢN ĐẦY ĐỦ CHO XAMPP / MYSQL
+==========================================
+
+Đây là toàn bộ mã web và ảnh trong bản dự án đã gửi, kèm Lộ trình nhập học 2026, trang cá nhân, bản đồ mới, A* và phần quản trị duyệt tuyến. Không có tài khoản quản trị mặc định.
+
+QUAN TRỌNG: Bản này được gộp từ file web đã có và các bản chỉnh sửa trong cuộc trò chuyện. Các file, ảnh hoặc đoạn code bạn tự thay trên máy SAU lần gửi web có thể chưa có trong gói; hãy giữ bản sao cũ và chép lại những phần riêng cần dùng. Các mốc nhập học 2026 đã qua, các thông báo năm khác cần cập nhật theo Trường.
+
+A. NẾU BẠN ĐÃ CÓ UEDMATE VÀ DATABASE (TRƯỜNG HỢP CỦA M)
+
+1. Mở XAMPP và bật Apache, MySQL. Vào http://localhost/phpmyadmin, chọn đúng database đang dùng (thường là uedmate_mysql), chọn Export/Xuất và lưu bản sao SQL.
+2. Mở C:\xampp\htdocs. Đổi tên thư mục cũ UEDMate_PHP_MySQL thành UEDMate_PHP_MySQL_cu (nếu tên này đã có, chọn tên dự phòng khác). Việc này giữ lại bản cũ, ảnh và cấu hình.
+3. Giải nén gói này. Chép THƯ MỤC UEDMate_PHP_MySQL mới vào C:\xampp\htdocs. Kiểm tra bên trong thư mục mới có index.html, các thư mục api, app, assets, js, uploads và database.
+4. Nếu bản cũ có app\config.local.php, chép file đó từ thư mục cũ sang app của bản mới. Nếu trước đây bạn đã tự sửa thông tin MySQL trực tiếp trong app\config.php, chép lại riêng file config.php từ thư mục cũ hoặc thiết lập lại thông tin tương ứng.
+5. Để giữ ảnh tự tải thêm sau lần gửi web, chép riêng CÁC FILE ẢNH trong uploads của bản cũ sang uploads của bản mới. Nếu trùng tên, giữ ảnh trong bản cũ. Không chép đè file .htaccess. Nếu có ảnh/code bạn tự sửa trong assets, hãy đối chiếu với bản sao và chép lại đúng file bạn cần; không chép đè cả thư mục assets vì có thể làm sơ đồ mới bị thay bằng sơ đồ cũ.
+6. Quay lại phpMyAdmin, CHỌN ĐÚNG DATABASE ở cột bên trái. Vào Import/Nhập, chọn:
+   C:\xampp\htdocs\UEDMate_PHP_MySQL\database\Cap_nhat_CSDL_hien_co.sql
+   rồi nhấn Go/Nhập. File chỉ tạo bảng duyệt tuyến nếu chưa có và thêm lộ trình 2026 cùng lộ trình nhập học muộn nếu còn thiếu; không xóa tài khoản, dữ liệu hay tiến độ. Nếu đã có thì chạy lại không nhân đôi các bước.
+7. Mở http://localhost/UEDMate_PHP_MySQL/lo-trinh.html?kiemtra=2026 và nhấn Ctrl+F5. Trang đúng có “Các việc cần chuẩn bị” và “5 bước nhập học”; 2024 không hiện trong Lộ trình hoặc tiến độ trang cá nhân.
+8. Đăng nhập bằng tài khoản cũ nếu bạn tiếp tục dùng đúng database cũ. Nếu MySQL báo lỗi kết nối, kiểm tra lại cấu hình đã giữ ở bước 4.
+
+KHÔNG dùng file Cai_dat_moi_day_du.sql hoặc uedmate_mysql.sql để nâng cấp database cũ.
+
+B. NẾU CÀI MỚI HOÀN TOÀN, CHƯA CÓ DATABASE uedmate_mysql
+
+1. Giải nén rồi chép thư mục UEDMate_PHP_MySQL vào C:\xampp\htdocs.
+2. Bật Apache và MySQL trong XAMPP. Vào http://localhost/phpmyadmin.
+3. Chọn Import/Nhập, chọn C:\xampp\htdocs\UEDMate_PHP_MySQL\database\Cai_dat_moi_day_du.sql rồi Go/Nhập. File tạo database uedmate_mysql, bảng, dữ liệu địa điểm/ảnh, bảng duyệt tuyến, lộ trình 2026 và lộ trình nhập học muộn.
+4. Mở http://localhost/UEDMate_PHP_MySQL/index.html. Đăng ký tài khoản mới.
+5. Nếu đã có database cùng tên, đừng dùng cách cài mới; hãy xem mục A để tránh ghi đè hoặc thay đổi dữ liệu sẵn có.
+
+C. VÀO QUẢN TRỊ VÀ DUYỆT ĐƯỜNG
+
+- Nếu tài khoản đã là admin trong database cũ, đăng nhập như cũ. Nhấn Quản trị, tìm mục “Kiểm tra và công bố đường đi”.
+- Để cấp admin cho tài khoản mới: vào phpMyAdmin, chọn database, xem bảng users để tìm id của đúng tài khoản theo email; mở bảng profiles, tìm dòng có id đó, chọn Edit/Sửa và đổi role thành admin. Lưu, đăng xuất rồi đăng nhập lại.
+- Trong quản trị, kiểm tra từng đoạn trên sơ đồ, chọn “Đã khảo sát, đi được” hoặc “Không đi được”. Sau khi tất cả đoạn đã được kiểm tra, bấm “Công bố tuyến đã kiểm tra”. Chỉ các đoạn được đánh dấu đi được mới được dùng khi tính A*; sau khi sửa kết quả phải công bố lại.
+- Nếu chưa công bố, người dùng thấy thông báo chưa có tuyến. Sơ đồ chỉ tương đối; cần khảo sát thực tế trước khi công bố.
+
+D. NẾU LỘ TRÌNH VẪN HIỆN NĂM 2024
+
+1. Mở lại http://localhost/UEDMate_PHP_MySQL/lo-trinh.html?kiemtra=2026 và Ctrl+F5.
+2. Mở http://localhost/UEDMate_PHP_MySQL/js/lo-trinh-2026-v2.js. Nếu 404, file chưa được chép đúng vị trí ở mục A. Nếu thấy code nhưng trang vẫn cũ, kiểm tra lại đã thay đúng lo-trinh.html trong thư mục Apache đang phục vụ.
+3. Dữ liệu 2024 vẫn được giữ trong database cũ để tránh mất tiến độ, nhưng Lộ trình và trang cá nhân của bản này chỉ hiện/tính 2026.
+
+E. GHI CHÚ
+
+- Nộp phí, BHYT, QLHT và LMS có đường link trong từng mục; biểu mẫu 2026 có thể đã đóng. Theo dõi thông báo chính thức mới nhất của Trường.
+- Thư viện Leaflet được tải qua Internet; cần có mạng để một số chức năng bản đồ tải đầy đủ.
+- Bản này không chứa mật khẩu MySQL cá nhân hoặc dữ liệu MySQL mới nhất trên máy bạn. Nếu đổi máy, cần xuất và nhập bản sao database của bạn để chuyển tài khoản, thông tin và tiến độ.
+- Nếu có lỗi, giữ nguyên bản sao và gửi ảnh thông báo kèm thanh địa chỉ; không cần gửi mật khẩu.

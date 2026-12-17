@@ -1,0 +1,23 @@
+/* Phần trình bày riêng cho lộ trình nhập học năm 2026. */
+.route-2026 { max-width: 1120px; }
+.route-summary h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.route-summary details { margin: 1rem 0; }
+.route-summary summary { color: #104d80; cursor: pointer; font-weight: 750; }
+.route-shifts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.route-shifts > div { padding: .9rem; border-radius: 12px; background: #f2f7fb; }
+.route-shifts h3 { font-size: 1rem; margin: 0 0 .4rem; }
+.route-shifts p { margin: 0; }
+.route-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.route-summary ul { padding-left: 1.4rem; }
+.route-summary li { margin: .5rem 0; }
+.route-note { margin-top: 1rem; padding: .8rem 1rem; background: #fff8e7; border-left: 3px solid #e9a600; }
+.route-table-wrap { overflow-x: auto; }
+.route-table-wrap table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .9rem; }
+.route-table-wrap caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+.route-table-wrap th, .route-table-wrap td { padding: .7rem; border: 1px solid #dce7ef; text-align: left; vertical-align: top; }
+.route-table-wrap thead { background: #eef5fa; }
+.route-table-wrap tbody tr:nth-child(even) { background: #f8fbfd; }
+.route-table-wrap td { white-space: nowrap; }
+.route-subhead { margin-top: 1.2rem; }
+.route-step-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+@media (max-width: 680px) { .route-shifts { grid-template-columns: 1fr; } }

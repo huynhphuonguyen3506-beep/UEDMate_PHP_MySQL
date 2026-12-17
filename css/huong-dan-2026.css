@@ -1,0 +1,15 @@
+/* Các quy tắc riêng cho trang hướng dẫn sinh viên. */
+.guide { max-width: 1080px; }
+.guide-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.guide-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: .45rem .8rem; border: 1px solid #c9d9e8; border-radius: 999px; background: #fff; color: #124f82; font-weight: 700; }
+.guide-nav a:hover, .guide-nav a:focus-visible { background: #eaf3fb; }
+.guide-section { scroll-margin-top: 1rem; }
+.guide-section h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+.guide-section h3 { margin: 1.4rem 0 .55rem; font-size: 1.1rem; }
+.guide-section ul, .guide-section ol { margin: .6rem 0 1rem; padding-left: 1.45rem; }
+.guide-section li { margin-bottom: .48rem; line-height: 1.6; }
+.guide-section a:not(.btn) { color: #07559a; text-decoration: underline; text-underline-offset: .15em; }
+.guide-section a:hover { color: #003c6e; }
+.guide-note { padding: .8rem 1rem; border-left: 3px solid #e9a600; border-radius: .25rem; background: #fff8e7; }
+.guide-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; }
+.guide-links a { overflow-wrap: anywhere; }

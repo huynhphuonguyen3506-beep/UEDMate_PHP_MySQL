@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <meta name="description" content="UEDMate hỗ trợ tân sinh viên tra cứu thông tin và theo dõi thủ tục.">
+  <title>Tính GPA | UEDMate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phase3.css">
+  <link rel="stylesheet" href="css/du-tinh-tot-nghiep.css">
+  <link rel="stylesheet" href="css/diem-hoc-phan.css?v=20261203-gpa-mot-hang-v2">
+  
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main"><div class="page-band"><div class="container page-heading"><div class="breadcrumb"><a href="index.html">Trang chủ</a> / Công cụ tính GPA</div><h1>Công cụ tính GPA</h1><p>Nhập điểm và tín chỉ để ước tính kết quả học kỳ và tích lũy.</p></div></div><div class="container page-content stack"><div class="notice-box"><strong>Kết quả tham khảo.</strong> Nhập các điểm thành phần để tính điểm học phần; điểm hệ 10 được làm tròn 1 chữ số thập phân trước khi quy đổi theo Quyết định 1586/QĐ-ĐHSP. Với môn học lại/cải thiện, chỉ chọn một kết quả chính thức để tính tích lũy. Đối chiếu quy chế và bảng điểm của Trường.</div><div id="gpa-message" hidden></div><div class="card"><div class="flex flex-wrap justify-between align-center mb-2"><div><h2 class="mb-1" style="font-size:1.25rem">Danh sách học phần</h2><p class="muted mb-0 text-small">Dữ liệu được lưu trên trình duyệt của thiết bị này.</p></div><button type="button" id="add-course" class="btn btn-accent btn-sm">+ Thêm học phần</button></div><div class="table-wrap"><table class="gpa-table"><thead><tr><th scope="col">Tên học phần</th><th scope="col">Học kỳ</th><th scope="col">Tín chỉ</th><th scope="col">Bộ phận 1</th><th scope="col">Bộ phận 2</th><th scope="col">Giữa kỳ</th><th scope="col">Thi kết thúc</th><th scope="col">Hệ 10</th><th scope="col">Hệ 4</th><th scope="col">Tích lũy</th><th scope="col">Xóa</th></tr></thead><tbody id="courses"></tbody></table></div><p class="form-hint mt-1">Chọn Học kỳ 1–12 theo thứ tự toàn khóa. Nếu một học phần hiện tên học kỳ cũ, hãy chọn lại từ danh sách.</p><p class="form-hint mt-1">Nhập điểm thành phần trên cùng hàng của môn học. Có 1 điểm bộ phận thì tính 20%; có 2 điểm thì mỗi điểm tính 10%. Giữa kỳ 30%, thi kết thúc 50%. Để trống ô bộ phận không có; nhập 0 nếu điểm là 0.</p><p class="form-hint mt-1">Điểm tổng hoặc điểm chữ đã lưu từ phiên bản trước vẫn được giữ và tính GPA, có ghi “Điểm đã lưu trước đây”. Khi bắt đầu sửa điểm thành phần, cần nhập đủ để tính lại điểm và GPA. Điểm chữ cũ không thể tự đổi chính xác về hệ 10.</p><p class="form-hint mt-1">Bảng có thể kéo ngang trên màn hình nhỏ.</p><p class="form-hint mt-1">Bỏ chọn “Tích lũy” với lượt học không phải kết quả chính thức hoặc môn không thuộc chương trình.</p></div><div class="form-group"><label for="semester">Xem học kỳ</label><select id="semester"></select></div><div class="grid grid-4 gpa-summary"><div class="card"><div class="stat-label">GPA học kỳ</div><div class="stat-value" id="gpa-term">—</div><div class="muted text-small" id="term-rank">Chưa có điểm</div></div><div class="card"><div class="stat-label">GPA tích lũy ước tính</div><div class="stat-value" id="gpa-cumulative">—</div><div class="muted text-small" id="cumulative-rank">Chưa có điểm</div></div><div class="card"><div class="stat-label">Tín chỉ đạt trong học kỳ</div><div class="stat-value" id="term-credits">0</div><div class="muted text-small">Không tính học phần F</div></div><div class="card"><div class="stat-label">Tín chỉ tích lũy ước tính</div><div class="stat-value" id="cumulative-credits">0</div><div class="muted text-small">Chỉ tính các dòng đạt đã chọn</div></div></div><section class="card gpa-goal" aria-labelledby="goal-title">
+  <div class="goal-heading"><div><span class="goal-eyebrow">LẬP KẾ HOẠCH HỌC TẬP</span><h2 id="goal-title">Dự tính mục tiêu tốt nghiệp</h2><p>Chọn mục tiêu và xem gợi ý điểm cho các tín chỉ còn lại trong chương trình giả định 130 tín chỉ.</p></div><span class="goal-total">130 tín chỉ</span></div>
+  <form id="goal-form" novalidate>
+    <div class="goal-fields">
+      <div class="form-group"><label for="goal-credits">Số tín chỉ đã tích lũy</label><input id="goal-credits" type="number" min="0" max="130" step="1" inputmode="numeric" placeholder="Ví dụ: 80" required aria-describedby="goal-hint"><span class="goal-field-hint">Số tín chỉ được tính vào GPA</span></div>
+      <div class="form-group"><label for="goal-gpa">GPA tích lũy hệ 4</label><input id="goal-gpa" type="text" inputmode="decimal" placeholder="Ví dụ: 3,00" required aria-describedby="goal-hint"><span class="goal-field-hint">Nhập từ 0 đến 4</span></div>
+      <div class="form-group"><label for="goal-target">Mục tiêu tốt nghiệp</label><select id="goal-target" required><option value="">Chọn mục tiêu</option><option value="trungbinh">Trung bình · từ 2,00</option><option value="kha">Khá · từ 2,50</option><option value="gioi">Giỏi · từ 3,20</option><option value="xuatsac">Xuất sắc · từ 3,60</option></select><span class="goal-field-hint">Theo ngưỡng GPA hệ 4</span></div>
+    </div>
+    <p id="goal-hint" class="goal-hint">Nhập theo bảng điểm; kết quả được tính dựa trên GPA đã nhập và giả định 130 tín chỉ đều tính GPA.</p>
+    <button class="btn btn-accent" type="submit">Tính mục tiêu tốt nghiệp</button>
+    <p id="goal-error" class="goal-error" role="alert" hidden></p>
+  </form>
+  <div id="goal-result" class="goal-result" aria-live="polite" hidden></div>
+  <details class="goal-policy"><summary>Quy định và lưu ý khi xem kết quả</summary><div><p>Hạng theo GPA: Trung bình từ 2,00; Khá từ 2,50; Giỏi từ 3,20; Xuất sắc từ 3,60. Còn có các điều kiện tốt nghiệp khác.</p><p>Với chương trình 130 tín chỉ, nếu tổng tín chỉ của các học phần học lại từ 7 tín chỉ trở lên, hạng tốt nghiệp theo GPA thuộc Giỏi hoặc Xuất sắc bị giảm một mức; kỷ luật từ mức cảnh cáo trở lên cũng là một trường hợp bị giảm hạng. Công cụ chưa biết lịch sử học lại và kỷ luật của bạn.</p><p>Số tín chỉ cải thiện chỉ là tình huống giả định. Hãy đối chiếu bảng điểm và xác nhận với Phòng Đào tạo cách tính học lại để cải thiện đối với khóa của bạn.</p><p>Nguồn: <a href="https://daotao.ued.udn.vn/wp-content/uploads/2018/02/2021-930_QD1586-QuyDinh-DaoTao-TrinhDo-DaiHoc.pdf" target="_blank" rel="noopener noreferrer">Quyết định 1586/QĐ-ĐHSP, Điều 8 và 13 ↗</a>; kiểm tra thêm <a href="https://daotao.ued.udn.vn/quy-dinh-ve-dao-tao/" target="_blank" rel="noopener noreferrer">các văn bản điều chỉnh</a> áp dụng cho khóa học.</p></div></details>
+</section><details class="card"><summary class="text-link">Xem bảng quy đổi đang sử dụng</summary><div class="table-wrap mt-2"><table><thead><tr><th>Thang 10</th><th>Điểm chữ</th><th>Thang 4</th></tr></thead><tbody><tr><td>9,5–10,0</td><td>A+</td><td>4,0</td></tr><tr><td>8,5–9,4</td><td>A</td><td>4,0</td></tr><tr><td>8,0–8,4</td><td>B+</td><td>3,5</td></tr><tr><td>7,0–7,9</td><td>B</td><td>3,0</td></tr><tr><td>6,5–6,9</td><td>C+</td><td>2,5</td></tr><tr><td>5,5–6,4</td><td>C</td><td>2,0</td></tr><tr><td>5,0–5,4</td><td>D+</td><td>1,5</td></tr><tr><td>4,0–4,9</td><td>D</td><td>1,0</td></tr><tr><td>Dưới 4,0</td><td>F</td><td>0,0</td></tr></tbody></table></div><p class="form-hint mt-1">Nguồn: <a href="https://ued.udn.vn/wp-content/uploads/nuke_uploads/van-ban-quy-pham-phap-luat/2022_03/2021-0930-qd1586-dhsp-quydinh-daotao-trinhdo-daihoc.pdf" target="_blank" rel="noopener noreferrer">Quyết định 1586/QĐ-ĐHSP, Điều 8 và 9 ↗</a>. Kiểm tra các văn bản mới áp dụng cho khóa của bạn.</p></details></div></main>
+<div id="site-footer"></div>
+<script defer src="js/data-client.js"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/shell.js"></script>
+<script defer src="js/diem-hoc-phan.js?v=20261203-gpa-mot-hang-v2"></script>
+<script defer src="js/tinh-gpa.js?v=20261203-gpa-mot-hang-v2"></script>
+<script defer src="js/du-tinh-tot-nghiep.js"></script>
+</body>
+</html>
