@@ -79,7 +79,7 @@
       if(miniMap){miniMap.remove();miniMap=null;miniMarker=null;}
       const bounds=[[0,0],[U.config.MAP_HEIGHT,U.config.MAP_WIDTH]];
       miniMap=L.map('admin-map',{crs:L.CRS.Simple,minZoom:-2,maxZoom:3,zoomSnap:.25});
-      L.imageOverlay('assets/ued-map.svg',bounds,{alt:'Sơ đồ minh họa để chọn tọa độ'}).addTo(miniMap);miniMap.fitBounds(bounds);
+      L.imageOverlay('assets/so_do_truong.jpg',bounds,{alt:'Sơ đồ minh họa để chọn tọa độ'}).addTo(miniMap);miniMap.fitBounds(bounds);
       function syncMarker(){
         const x=form.elements.coord_x.value,y=form.elements.coord_y.value,xy=U.mapCoordsToLatLng(x,y);
         if(!xy){if(miniMarker){miniMap.removeLayer(miniMarker);miniMarker=null;}return;}
